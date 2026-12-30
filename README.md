@@ -39,3 +39,9 @@ Unreleased modules have no public actions. Speaker approvals do not publish prof
 Planning estimate in USD, subject to current provider terms. Allow $0–25/month for a development database and $25–60/month for a backed-up production database, $20–40/month for commercial hosting and $0–25/month for transactional mail. Budget roughly $45–125/month before domain, meeting platform, overages and taxes. Confirm daily email caps, database connection limits, storage, bandwidth, function concurrency and backup retention. At 5,000 uploads even 200 KB per processed photo adds about 1 GB before backups. Monitor database size and move photos to private object storage as volume grows.
 
 Run `node tests/privacy.mjs` against the local cluster to check default-deny access as an unprivileged role. Run `node tests/view.mjs` with the site running to capture three viewport screenshots in /tmp.
+
+## Vercel routing
+
+Import the repository root with the Next.js preset. Keep dashboard build and output overrides disabled. The repository declares the Next.js build in vercel.json. A deployment serving /icon.svg but returning NOT_FOUND on / and /robots.txt may be publishing only public/. Check that Vercel lists a Next.js function for /.
+
+Without DATABASE_URL, the public site displays the announced 2027 dates in read-only mode. Configure the database, apply the migration and set SESSION_SECRET to enable intake. Configure admin credentials separately. Redeploy after changing environment variables.

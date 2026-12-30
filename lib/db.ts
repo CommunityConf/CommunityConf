@@ -13,12 +13,28 @@ export const sql = postgres(
   },
 );
 export const year = 2027;
-export async function edition() {
+// Keep the announced schedule readable until the hosted database is provisioned.
+const announced = {
+  day: "Sunday, January 31, 2027",
+  starts: new Date("2027-01-31T16:00:00+05:30"),
+  ends: new Date("2027-01-31T23:00:00+05:30"),
+  opens: new Date("2027-01-01T00:00:00+05:30"),
+  closes: new Date("2027-01-16T00:00:00+05:30"),
+  review_start: new Date("2027-01-16"),
+  review_end: new Date("2027-01-18"),
+  lineup: new Date("2027-01-20"),
+  readOnly: true,
+};
+export async function edition(): Promise<postgres.Row> {
+  if (!process.env.DATABASE_URL) return announced;
+
   const [e] =
     await sql`select *, to_char(starts at time zone 'Asia/Kolkata','FMDay, FMMonth DD, YYYY') as day from conf.editions where year=${year}`;
-  return e;
+  if (!e) throw new Error("Conference edition missing. Check the migration.");
+  return { ...e, readOnly: !process.env.SESSION_SECRET };
 }
 export function open(e: postgres.Row, k: string) {
+  if (e.readOnly) return false;
   if (k === "cfp") return Date.now() >= +e.opens && Date.now() < +e.closes;
   if (k === "partners" || k === "register")
     return (

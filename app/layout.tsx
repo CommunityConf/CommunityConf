@@ -1,9 +1,10 @@
+import { siteUrl } from "../lib/site";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./style.css";
 import { Nav } from "./widgets";
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "CommunityConf 2027 | Community, DevRel & GTM",
     template: "%s · CommunityConf 2027",

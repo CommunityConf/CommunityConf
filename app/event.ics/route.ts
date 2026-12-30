@@ -1,3 +1,4 @@
+import { siteUrl } from "../../lib/site";
 import { edition } from "../../lib/db";
 export async function GET() {
   const e = await edition();
@@ -9,7 +10,7 @@ export async function GET() {
       "VERSION:2.0",
       "PRODID:-//CommunityConf//EN",
       "BEGIN:VEVENT",
-      "UID:communityconf-2027@" + new URL(process.env.SITE_URL!).hostname,
+      "UID:communityconf-2027@" + new URL(siteUrl).hostname,
       "DTSTAMP:" + utc(new Date()),
       "DTSTART:" + utc(e.starts),
       "DTEND:" + utc(e.ends),

@@ -1,3 +1,4 @@
+import { siteUrl } from "../lib/site";
 import {
   CalendarDays,
   Globe2,
@@ -27,7 +28,7 @@ export default async function Home() {
             startDate: e.starts,
             endDate: e.ends,
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-            location: { "@type": "VirtualLocation", url: process.env.SITE_URL },
+            location: { "@type": "VirtualLocation", url: siteUrl },
             isAccessibleForFree: true,
           }),
         }}

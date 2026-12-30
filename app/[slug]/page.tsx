@@ -53,7 +53,11 @@ export default async function Page({ params }: Props) {
         </p>
       )}
       {Object.hasOwn(forms, k) ? (
-        open(e, k) ? (
+        e.readOnly ? (
+          <p role="status">
+            Online submissions are currently unavailable. Please check back later.
+          </p>
+        ) : open(e, k) ? (
           <>
             {demo && (
               <small>Local test mode · Please use sample data only</small>
