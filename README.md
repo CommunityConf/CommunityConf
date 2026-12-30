@@ -49,3 +49,17 @@ Without DATABASE_URL, the public site displays the announced 2027 dates in read-
 ## Proposed agenda
 
 The 16 proposed slots in lib/agenda.ts run for seven hours from the configured edition start. Keep the event duration aligned with the schedule if editing the times. Browser-local bookmarks use stable slot IDs. Calendar links support individual sessions, saved sessions and the whole conference. Test with `node tests/agenda.mjs http://localhost:3000` while the app is running.
+
+## Sponsorship deck requests
+
+The form at /partners#sponsor sends a plain-text inquiry to joincommunityconf@gmail.com using the existing Resend integration. The sponsor’s verified-format email becomes Reply-To. An organizer replies with the deck. No attendee records or attachments are included. The inquiry is sent directly to the inbox and is not stored in PostgreSQL.
+
+In Vercel project settings, configure RESEND_API_KEY and MAIL_FROM (a sender on a verified Resend domain) for production and redeploy. The form also works without a database. When mail is missing or delivery cannot be confirmed it offers a prefilled draft for the sponsor to send. Provider acceptance is not proof of inbox delivery. For high traffic enable Vercel rate limits in addition to the app’s per-instance limits or configure the shared database throttle.
+
+For a local-only test, build once and run the following in separate terminals with no live email configuration. The mock checks the fixed recipient, reply address and message without sending mail.
+
+```sh
+DATABASE_URL='' RESEND_API_KEY='' MAIL_FROM='' npm start -- -p 3600
+DATABASE_URL='' RESEND_API_KEY=local-test-only MAIL_FROM=sender@example.test node --import ./tests/mock-resend.mjs node_modules/next/dist/bin/next start -p 3601
+node tests/sponsors.mjs
+```

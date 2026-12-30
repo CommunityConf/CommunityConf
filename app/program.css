@@ -339,3 +339,98 @@
     font-size: 16px;
   }
 }
+.partners .actions {
+  margin: 32px 0 72px;
+}
+.partners h3 {
+  font-size: clamp(26px, 2.1vw, 34px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.reasons,
+.sponsorship {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+}
+.reasons {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 44px 0 60px;
+}
+.reasons article {
+  border-top: 2px solid;
+  padding-top: 24px;
+}
+.reasons article > svg {
+  color: var(--accent);
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+}
+#partner {
+  scroll-margin: 32px;
+}
+#partner .btn {
+  margin-top: 28px;
+}
+#sponsor {
+  background: #bfabff;
+  color: #101221;
+  --text: #27213c;
+  --accent: #42247e;
+}
+.sponsorship {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.sponsorship h3 {
+  margin-top: 32px;
+}
+.sponsorship ul {
+  padding: 0;
+  list-style: none;
+}
+.sponsorship li {
+  border-top: 1px solid;
+  padding: 16px 0;
+  line-height: 1.6;
+  font-size: 17px;
+}
+.deck,
+.received {
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid #101221;
+  box-shadow: 5px 6px #101221;
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 24px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.deck h3 {
+  margin: 0;
+}
+.deck p,
+.received p {
+  font-size: 16px;
+  color: var(--ink);
+}
+.deck a:hover {
+  color: inherit;
+}
+@media (max-width: 850px) {
+  .reasons,
+  .sponsorship {
+    grid-template-columns: 1fr;
+  }
+  .partners p {
+    font-size: 16px;
+  }
+  .reasons {
+    margin: 32px 0;
+  }
+  .partners .btn {
+    font-size: 15px;
+    padding-inline: 16px;
+  }
+}

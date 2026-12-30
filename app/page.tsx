@@ -148,6 +148,7 @@ export default async function Home() {
           <a className="btn" href="/partners">
             Become a Partner
           </a>
+          <a href="/partners#sponsor">Sponsor us ↗</a>
           <a href="/cfp">
             {cfp ? "Call for proposals is open" : "Speaker proposals"} ↗
           </a>

@@ -40,6 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 terms: "Terms",
                 cfp: "Apply to speak",
                 partners: "Become a Partner",
+                "partners#sponsor": "Sponsor us",
               }).map(([link, title]) => (
                 <a key={link} href={"/" + link}>
                   {title}

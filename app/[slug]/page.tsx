@@ -1,3 +1,4 @@
+import { Partners } from "../Partners";
 import Agenda from "../Agenda";
 import { People } from "../People";
 import { notFound } from "next/navigation";
@@ -20,6 +21,14 @@ export default async function Page({ params }: Props) {
   if (!Object.hasOwn(pages, k)) notFound();
   const [title, body] = pages[k],
     e = await edition();
+  if (k === "partners")
+    return (
+      <Partners
+        available={open(e, k)}
+        demo={demo}
+        closed={e.partnerships === false || Date.now() >= +e.ends}
+      />
+    );
   if (k === "agenda")
     return <Agenda start={+e.starts} end={+e.ends} day={e.day} />;
   if (k === "speakers")
