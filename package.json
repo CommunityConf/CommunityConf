@@ -1,0 +1,45 @@
+{
+  "name": "communityconf",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node tests/launch.mjs",
+    "build": "next build --webpack",
+    "dev": "next dev --webpack",
+    "start": "next start",
+    "db": "node scripts/local.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommunityConf/CommunityConf.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/CommunityConf/CommunityConf/issues"
+  },
+  "homepage": "https://github.com/CommunityConf/CommunityConf#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "country-list": "^2.4.1",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
+    "postgres": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/country-list": "^2.1.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "^17.10.0-beta.17",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
