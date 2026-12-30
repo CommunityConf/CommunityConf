@@ -21,7 +21,7 @@ export const pages: Record<string, [string, string]> = {
   ],
   agenda: [
     "Conference agenda",
-    "Session times will be published after the lineup is confirmed. Save the conference in your calendar to see the full event in your time zone.",
+    "Explore the proposed seven-hour agenda, save sessions and see times in your local time zone.",
   ],
   community: [
     "The community",

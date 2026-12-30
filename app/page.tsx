@@ -1,3 +1,4 @@
+import { People, profile } from "./People";
 import { siteUrl } from "../lib/site";
 import {
   CalendarDays,
@@ -29,6 +30,7 @@ export default async function Home() {
             endDate: e.ends,
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
             location: { "@type": "VirtualLocation", url: siteUrl },
+            organizer: { "@type": "Person", name: "Manik", url: profile },
             isAccessibleForFree: true,
           }),
         }}
@@ -110,8 +112,8 @@ export default async function Home() {
       </section>
       <section className="night">
         <div className="wrap block">
-          <small>02 / CONFERENCE TRACKS</small>
-          <h2>Four tracks. One gathering.</h2>
+          <small>02 / CONFERENCE THEMES</small>
+          <h2>Four themes. One gathering.</h2>
           {Object.entries(tracks).map(([name, text], i) => (
             <details key={name}>
               <summary>
@@ -125,7 +127,15 @@ export default async function Home() {
         </div>
       </section>
       <section className="wrap block">
-        <small>03 / GET INVOLVED</small>
+        <small>03 / ON STAGE</small>
+        <h2>Meet your host.</h2>
+        <People />
+        <a href="/agenda">
+          Explore the proposed agenda <MoveRight />
+        </a>
+      </section>
+      <section className="wrap block closing">
+        <small>04 / GET INVOLVED</small>
         <h2>The future of communities is built together.</h2>
         <p>
           Join expert talks, global panels and community-led conversations. Meet

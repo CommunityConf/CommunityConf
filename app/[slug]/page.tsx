@@ -1,3 +1,5 @@
+import Agenda from "../Agenda";
+import { People } from "../People";
 import { notFound } from "next/navigation";
 import { pages } from "../../lib/pages";
 import { forms } from "../../lib/fields";
@@ -18,6 +20,18 @@ export default async function Page({ params }: Props) {
   if (!Object.hasOwn(pages, k)) notFound();
   const [title, body] = pages[k],
     e = await edition();
+  if (k === "agenda")
+    return <Agenda start={+e.starts} end={+e.ends} day={e.day} />;
+  if (k === "speakers")
+    return (
+      <section className="wrap block">
+        <small>COMMUNITYCONF ’27 / SPEAKERS</small>
+        <h1>{title}</h1>
+        <p>{body}</p>
+        <People />
+        <a href="/agenda">Explore the proposed agenda →</a>
+      </section>
+    );
   const date = (d: Date) =>
     d.toLocaleDateString("en-US", {
       timeZone: "Asia/Kolkata",
@@ -36,7 +50,7 @@ export default async function Page({ params }: Props) {
       <small>COMMUNITYCONF ’27 / {k.toUpperCase().replaceAll("-", " ")}</small>
       <h1>{title}</h1>
       <p>{body}</p>
-      {["register", "agenda", "about", "2027", "cfp"].includes(k) && (
+      {["register", "about", "2027", "cfp"].includes(k) && (
         <p>
           <strong>
             {e.day} · {time(e.starts)} – {time(e.ends)} IST · Virtual
@@ -55,7 +69,8 @@ export default async function Page({ params }: Props) {
       {Object.hasOwn(forms, k) ? (
         e.readOnly ? (
           <p role="status">
-            Online submissions are currently unavailable. Please check back later.
+            Online submissions are currently unavailable. Please check back
+            later.
           </p>
         ) : open(e, k) ? (
           <>
@@ -76,16 +91,11 @@ export default async function Page({ params }: Props) {
             <a className="btn" href="/contact">
               Contact us
             </a>
-          ) : k === "speakers" ? (
-            <a className="btn coral" href="/cfp">
-              Call for proposals
-            </a>
           ) : (
             <a className="btn coral" href="/register">
               Get Your Free Pass
             </a>
           )}
-          {k === "agenda" && <a href="/event.ics">Add to calendar</a>}
         </div>
       )}
     </section>

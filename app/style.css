@@ -621,3 +621,36 @@ dd {
     transform: none;
   }
 }
+.socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  border-block: 1px solid #414556;
+  padding: 12px 0;
+  margin: 24px 0;
+}
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+}
+.socials svg {
+  color: #bda4ff;
+}
+.socials a:last-child {
+  margin-left: auto;
+  gap: 9px;
+}
+@media (max-width: 760px) {
+  .socials a:last-child {
+    margin-left: 0;
+  }
+  .socials {
+    gap: 0 16px;
+  }
+}

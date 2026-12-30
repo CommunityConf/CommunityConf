@@ -1,0 +1,341 @@
+.people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin: 38px 0;
+}
+.person {
+  background: #c5b1ff;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 38px);
+  padding: clamp(18px, 2.5vw, 40px);
+  color: #101221;
+  border: 2px solid #101221;
+  border-radius: 26px;
+  text-decoration: none;
+  box-shadow: 4px 5px #101221;
+  transition: transform 0.2s;
+}
+.person:hover {
+  color: #101221;
+  transform: translateY(-4px);
+}
+.invite {
+  background: #b5f5d1;
+}
+.portrait {
+  display: grid;
+  place-items: center;
+  background: #ff8271;
+  width: 32%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 100%;
+  border: 2px solid #101221;
+  font: 700 clamp(34px, 5vw, 82px) var(--title);
+  overflow: hidden;
+}
+.invite .portrait {
+  background: #f8f7f2;
+  border-style: dashed;
+  transform: rotate(-13deg);
+}
+.person h3 {
+  font-size: clamp(28px, 2.6vw, 42px);
+  margin-bottom: 18px;
+}
+.person div span {
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.closing {
+  padding-top: 0;
+}
+.program {
+  max-width: 1160px;
+  padding-block: clamp(48px, 6vw, 90px);
+}
+.program h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin-bottom: 42px;
+}
+.program p {
+  max-width: 78ch;
+}
+.program .when {
+  font-weight: 650;
+  color: var(--ink);
+}
+.totals,
+.zone,
+.tools,
+.savehint,
+.ribbon,
+.pills,
+.zone label,
+.pills button,
+.zone a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.totals {
+  margin: 32px 0 64px;
+  gap: 12px 22px;
+  font-weight: 650;
+}
+.totals span:before {
+  content: "✳";
+  color: var(--accent);
+  margin-right: 8px;
+}
+.zone {
+  margin-block: 30px 18px;
+  font-weight: 600;
+}
+.zone label {
+  margin: 0;
+  max-width: 100%;
+}
+.zone select {
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  padding: 10px;
+}
+.zone a,
+.savehint a,
+.pills button:last-child {
+  margin-left: auto;
+}
+.pills button,
+.tools a,
+.tools button {
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 28px;
+  border: 1px solid;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+}
+.tools a,
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+.pills button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.tools [aria-pressed="true"],
+.tools a:hover,
+.tools button:hover,
+.pills button:hover {
+  background: #c5b1ff;
+  color: #101221;
+}
+.savehint {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text);
+}
+.reset {
+  text-decoration: underline;
+}
+.track {
+  margin: 32px 0 52px;
+}
+.ribbon {
+  background: #c5b1ff;
+  color: #101221;
+  border: 1.5px solid;
+  border-radius: 14px;
+  padding: 18px 22px;
+  gap: 8px 16px;
+}
+.t1 .ribbon {
+  background: #b5f5d1;
+}
+.t2 .ribbon {
+  background: #ff9384;
+}
+.ribbon span {
+  font-size: 32px;
+}
+.ribbon h3,
+.extras h3 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  letter-spacing: -0.045em;
+}
+.ribbon strong {
+  margin-left: auto;
+  font-size: 15px;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 23% 1fr auto;
+  gap: 22px;
+  padding: 26px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  align-items: center;
+  scroll-margin-top: 20px;
+}
+.slot:target {
+  outline: 2px solid var(--accent);
+}
+.slotTime {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.slotTime span {
+  display: block;
+  color: var(--text);
+  font-weight: 400;
+  font-size: 14px;
+}
+.slot h4 {
+  font: 700 clamp(20px, 1.8vw, 26px)/1.15 var(--title);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.slot small {
+  color: var(--accent);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.slot p,
+.extras p {
+  font-size: 16px;
+  margin: 10px 0 0;
+}
+.extras {
+  margin: 72px 0 44px;
+}
+.experienceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 52px;
+}
+.extras article {
+  border-top: 2px solid;
+  padding-top: 20px;
+}
+.extras svg {
+  color: var(--accent);
+}
+.extras h3 {
+  margin: 15px 0;
+}
+.program details summary {
+  font-size: 24px;
+  justify-content: space-between;
+}
+.program summary:after {
+  content: "+";
+}
+.program details[open] summary:after {
+  content: "−";
+}
+.program > .btn {
+  margin-top: 32px;
+}
+@media (max-width: 940px) {
+  .people {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 150px;
+  }
+  .ribbon strong {
+    margin-left: 0;
+  }
+  .zone a,
+  .pills button:last-child {
+    margin-left: 0;
+  }
+  .slot {
+    grid-template-columns: 1fr auto;
+    padding-inline: 4px;
+    gap: 12px;
+  }
+  .slotTime {
+    grid-column: 1/-1;
+  }
+  .slotTime span {
+    display: inline;
+    margin-left: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+  .ribbon {
+    display: block;
+    padding: 18px;
+  }
+  .ribbon span {
+    display: none;
+  }
+  .ribbon h3 {
+    margin-bottom: 10px;
+  }
+  .tools {
+    flex-direction: column;
+  }
+  .slotTime {
+    font-size: 14px;
+  }
+  .slot {
+    align-items: start;
+  }
+  .pills button {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
+  .zone {
+    gap: 18px;
+    font-size: 14px;
+  }
+  .zone label {
+    display: block;
+  }
+  .zone select {
+    margin-top: 8px;
+  }
+  .totals {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+  .person {
+    padding: 18px 14px;
+  }
+  .person div span {
+    font-size: 13px;
+  }
+  .person small {
+    font-size: 11px;
+  }
+  .person h3 {
+    margin-bottom: 10px;
+  }
+  .savehint a {
+    margin-left: 0;
+  }
+  .program h1 {
+    line-height: 1.06;
+  }
+  .program p {
+    font-size: 16px;
+  }
+}

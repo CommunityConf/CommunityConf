@@ -29,7 +29,7 @@ Run `npm run build` and `npm start` for production-mode checks. With a fresh dem
 - [x] Contact and newsletter intake, canonical metadata, event schema, sitemap, robots and sharing image
 - [ ] Hosted configuration, verified mail delivery, legal signoff, manual accessibility audit and load testing
 - [ ] Phase 2 attendee authentication, email verification, digital passes, introductions, referrals, questions, polls and aggregate map
-- [ ] Phase 3 opt-in networking, speaker publishing, agenda and bookmarks
+- [ ] Phase 3 opt-in networking, confirmed speaker publishing and account-synced bookmarks
 - [ ] Phase 4 meeting access, feedback, announcements, rehearsals and recovery tests
 
 Unreleased modules have no public actions. Speaker approvals do not publish profiles. Applicants can request status via Contact. Newsletter delivery, automated reminders, bulk administration, CSV, analytics and lifecycle switching are pending. Conference records use an edition key. Future years also need updates to branding, metadata, default dates and tests.
@@ -45,3 +45,7 @@ Run `node tests/privacy.mjs` against the local cluster to check default-deny acc
 Import the repository root with the Next.js preset. Keep dashboard build and output overrides disabled. The repository declares the Next.js build in vercel.json. A deployment serving /icon.svg but returning NOT_FOUND on / and /robots.txt may be publishing only public/. Check that Vercel lists a Next.js function for /.
 
 Without DATABASE_URL, the public site displays the announced 2027 dates in read-only mode. Configure the database, apply the migration and set SESSION_SECRET to enable intake. Configure admin credentials separately. Redeploy after changing environment variables.
+
+## Proposed agenda
+
+The 16 proposed slots in lib/agenda.ts run for seven hours from the configured edition start. Keep the event duration aligned with the schedule if editing the times. Browser-local bookmarks use stable slot IDs. Calendar links support individual sessions, saved sessions and the whole conference. Test with `node tests/agenda.mjs http://localhost:3000` while the app is running.

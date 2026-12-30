@@ -1,7 +1,9 @@
+import { ArrowUpRight, Mail } from "lucide-react";
 import { siteUrl } from "../lib/site";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./style.css";
+import "./program.css";
 import { Nav } from "./widgets";
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,6 +45,31 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   {title}
                 </a>
               ))}
+            </div>
+            <div
+              className="socials"
+              role="group"
+              aria-label="Connect with CommunityConf"
+            >
+              {Object.entries({
+                X: "https://x.com/joincommunityco",
+                LinkedIn: "https://www.linkedin.com/company/communityconf2027",
+                Instagram: "https://www.instagram.com/joincommunityconf/",
+              }).map(([name, url]) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {name}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              ))}
+              <a href="mailto:joincommunityconf@gmail.com">
+                <Mail size={18} aria-hidden="true" />
+                joincommunityconf@gmail.com
+              </a>
             </div>
             © 2027 CommunityConf · An independent virtual conference
           </div>
