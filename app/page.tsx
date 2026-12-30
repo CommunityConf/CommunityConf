@@ -1,3 +1,4 @@
+import { registration } from "../lib/registration";
 import { People, profile } from "./People";
 import { siteUrl } from "../lib/site";
 import {
@@ -30,16 +31,29 @@ export default async function Home() {
             endDate: e.ends,
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
             location: { "@type": "VirtualLocation", url: siteUrl },
-            organizer: { "@type": "Person", name: "Manik", url: profile },
+            organizer: {
+              "@type": "Person",
+              name: "Manik",
+              url: profile,
+              jobTitle: "Chapter Director",
+              worksFor: { "@type": "Organization", name: "CMX" },
+              image: siteUrl + "/manik.jpg",
+            },
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "INR",
+              url: registration,
+            },
             isAccessibleForFree: true,
           }),
         }}
       />
       <section className="wrap hero">
         <div>
-          <a className="badge" href="/cfp">
+          <a className="badge" href={registration}>
             <span />
-            COMMUNITYCONF ’27 {cfp && " · CFP OPEN"}
+            COMMUNITYCONF ’27 · REGISTRATION OPEN
             <ArrowUpRight size={16} />
           </a>
           <h1>
@@ -69,7 +83,7 @@ export default async function Home() {
             </span>
           </div>
           <div className="actions">
-            <a className="btn coral" href="/register">
+            <a className="btn coral" href={registration}>
               Get Your Free Pass <ArrowUpRight />
             </a>
             <a className="btn" href="/cfp">
@@ -142,7 +156,7 @@ export default async function Home() {
           people across industries and leave with ideas to put into practice.
         </p>
         <div className="actions">
-          <a className="btn coral" href="/register">
+          <a className="btn coral" href={registration}>
             Join CommunityConf 2027 <ArrowUpRight />
           </a>
           <a className="btn" href="/partners">

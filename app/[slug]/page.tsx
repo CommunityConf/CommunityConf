@@ -1,3 +1,5 @@
+import { registration } from "../../lib/registration";
+import { inbox } from "../../lib/deck";
 import { Partners } from "../Partners";
 import Agenda from "../Agenda";
 import { People } from "../People";
@@ -11,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   if (!Object.hasOwn(pages, slug)) return {};
   return {
-    title: slug === "cfp" ? "Call for proposals" : pages[slug][0],
+    title: pages[slug][0],
     description: pages[slug][1].slice(0, 160),
     alternates: { canonical: "/" + slug },
   };
@@ -59,23 +61,77 @@ export default async function Page({ params }: Props) {
       <small>COMMUNITYCONF ’27 / {k.toUpperCase().replaceAll("-", " ")}</small>
       <h1>{title}</h1>
       <p>{body}</p>
-      {["register", "about", "2027", "cfp"].includes(k) && (
+      {["about", "2027", "cfp"].includes(k) && (
         <p>
           <strong>
             {e.day} · {time(e.starts)} – {time(e.ends)} IST · Virtual
           </strong>
         </p>
       )}
-      {k === "cfp" && (
-        <p>
-          Proposals open {date(e.opens)} at {time(e.opens)} and close{" "}
-          {date(new Date(+e.closes - 60000))} at{" "}
-          {time(new Date(+e.closes - 60000))} IST. Review runs{" "}
-          {date(e.review_start)} – {date(e.review_end)}. We plan to announce the
-          lineup on {date(e.lineup)}.
-        </p>
+      {k === "faq" && (
+        <a className="btn coral" href={registration}>
+          Register on CMX ↗
+        </a>
       )}
-      {Object.hasOwn(forms, k) ? (
+      {k === "cfp" && (
+        <>
+          <h2>What to pitch</h2>
+          <p>
+            Bring a case study on building a community, supporting developers or
+            growing a product. Propose a 25-minute expert session including
+            Q&amp;A, join a 45-minute panel or suggest a 10-minute lightning
+            talk if space allows.
+          </p>
+          <p>
+            Explore the <a href="/agenda">proposed agenda</a> for themes. Choose
+            your own title and include three things attendees can take away.
+          </p>
+          <h2>Send your proposal</h2>
+          {Date.now() < +e.closes ? (
+            <>
+              <p>
+                Submit by {date(new Date(+e.closes - 60000))} at{" "}
+                {time(new Date(+e.closes - 60000))} IST. We’ll review proposals{" "}
+                {date(e.review_start)} – {date(e.review_end)} and plan to
+                announce the lineup on {date(e.lineup)}.
+              </p>
+              {!open(e, k) && (
+                <>
+                  <p>
+                    Email your name, organization, short bio, session title,
+                    format, abstract and three takeaways to{" "}
+                    <a href={"mailto:" + inbox}>{inbox}</a>.
+                  </p>
+                  <a
+                    className="btn coral"
+                    href={
+                      "mailto:" +
+                      inbox +
+                      "?subject=" +
+                      encodeURIComponent(
+                        "CommunityConf 2027 speaker proposal",
+                      ) +
+                      "&body=" +
+                      encodeURIComponent(
+                        "Name and organization: \nShort bio: \nSession title: \nFormat: \nAbstract: \nThree takeaways: \n1. \n2. \n3. ",
+                      )
+                    }
+                  >
+                    Email my proposal ↗
+                  </a>
+                </>
+              )}
+            </>
+          ) : (
+            <p>Speaker applications are closed for this edition.</p>
+          )}
+          <p>
+            Attending the conference?{" "}
+            <a href={registration}>Register for free on CMX ↗</a>
+          </p>
+        </>
+      )}
+      {k === "cfp" && !open(e, k) ? null : Object.hasOwn(forms, k) ? (
         e.readOnly ? (
           <p role="status">
             Online submissions are currently unavailable. Please check back
@@ -101,7 +157,7 @@ export default async function Page({ params }: Props) {
               Contact us
             </a>
           ) : (
-            <a className="btn coral" href="/register">
+            <a className="btn coral" href={registration}>
               Get Your Free Pass
             </a>
           )}

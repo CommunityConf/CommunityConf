@@ -9,12 +9,18 @@ export function People() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span className="portrait" aria-hidden="true">
-          M
-        </span>
+        <img
+          className="portrait"
+          src="/manik.jpg"
+          width="800"
+          height="800"
+          loading="lazy"
+          alt="Manik"
+        />
         <div>
           <small>HOST &amp; ORGANIZER</small>
           <h3>Manik</h3>
+          <div className="designation">Chapter Director, CMX</div>
           <span>
             Connect on LinkedIn <ArrowUpRight size={18} />
           </span>

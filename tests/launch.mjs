@@ -86,12 +86,14 @@ try {
     /DTSTART:20270131T103000Z/,
   );
   console.log("layouts, clock, links and calendar passed");
-  await fill("register");
-  await fill("register", true);
+  assert.equal(
+    (await p.request.get("/register", { maxRedirects: 0 })).status(),
+    307,
+  );
   await fill("cfp");
   await fill("partners");
   const rows = await sql`select * from conf.entries where email=${email}`;
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 2);
   const photo = "/admin/photo/" + rows.find((r) => r.kind === "cfp").id;
   assert.equal((await p.request.get(photo)).status(), 404);
   await p.goto("/admin");

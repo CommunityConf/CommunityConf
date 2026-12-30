@@ -434,3 +434,12 @@
     padding-inline: 16px;
   }
 }
+img.portrait {
+  height: auto;
+  object-fit: cover;
+}
+.person .designation {
+  margin: -8px 0 16px;
+  font-weight: 550;
+  line-height: 1.35;
+}

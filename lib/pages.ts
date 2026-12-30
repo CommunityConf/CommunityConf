@@ -3,13 +3,9 @@ export const pages: Record<string, [string, string]> = {
     "About CommunityConf",
     "Founded by Manik, CommunityConf is an independent, free virtual conference for the people behind technology communities. Our inaugural edition brings community builders, developer advocates and go-to-market teams together to share what works, what failed and what they’re trying next.",
   ],
-  register: [
-    "Get your free pass",
-    "Join the inaugural global edition. Registration is free and takes four short steps.",
-  ],
   cfp: [
-    "Your experience could inspire the next generation of community builders.",
-    "Tell us about a decision you made, what happened and what others can learn. Propose an expert talk (20 minutes plus Q&A), a panel (45 minutes) or a lightning talk (10 minutes, subject to availability).",
+    "Apply to Speak",
+    "Registration is live. What can you teach the people joining CommunityConf? Share a real decision you made, what happened and what others can try in their own communities.",
   ],
   partners: [
     "Become a partner",
@@ -29,7 +25,7 @@ export const pages: Record<string, [string, string]> = {
   ],
   faq: [
     "Frequently asked questions",
-    "Is there a fee? No. Attendance is free and virtual.\n\nWho can attend? Everyone from students to experienced practitioners is welcome.\n\nHow do I join? Register now and save the date. We’ll share access instructions with registrants ahead of the event.\n\nNeed accommodations? Contact the organizers to discuss accessibility.",
+    "Is there a fee? No. Attendance is free and virtual.\n\nWho can attend? Everyone from students to experienced practitioners is welcome.\n\nHow do I join? Register for free on the CMX Mohali event page and save the date. Check your CMX registration email for event details.\n\nNeed accommodations? Contact the organizers to discuss accessibility.",
   ],
   contact: [
     "Contact us",
@@ -45,7 +41,7 @@ export const pages: Record<string, [string, string]> = {
   ],
   privacy: [
     "Privacy policy",
-    "We use your contact, professional and application details to administer CommunityConf, review proposals, address safety concerns and provide event updates. Optional profile and marketing uses require separate consent. Approved speaker details are published only with permission. We do not share attendee information with sponsors without consent.\n\nHosting, database and email providers process data to operate the event. Access to submissions is limited to authorized organizers. We use short-lived abuse prevention records and essential admin cookies.\n\nWe retain submissions for event administration and follow-up. Use Contact to request access, correction, deletion or withdrawal of consent. Organizers may verify ownership of your email before making changes.",
+    "CMX handles attendee registration on its event site under its own privacy policy. If you choose Google Translate, Google receives the public page URL and your language choice. Accessibility preferences stay in your browser.\n\nWe use your contact, professional and application details to administer CommunityConf, review proposals, address safety concerns and provide event updates. Optional profile and marketing uses require separate consent. Approved speaker details are published only with permission. We do not share attendee information with sponsors without consent.\n\nHosting, database and email providers process data to operate the event. Access to submissions is limited to authorized organizers. We use short-lived abuse prevention records and essential admin cookies.\n\nWe retain submissions for event administration and follow-up. Use Contact to request access, correction, deletion or withdrawal of consent. Organizers may verify ownership of your email before making changes.",
   ],
   terms: [
     "Terms of participation",

@@ -6,6 +6,8 @@ import { z } from "zod";
 export async function submit(kind: string, f: FormData) {
   const error = (error: string) => ({ error, id: "", sent: false });
   try {
+    if (kind === "register")
+      return error("Please register on the CMX event page.");
     if (!Object.hasOwn(forms, kind) || f.get("fax") || f.get("agree") !== "on")
       return error("Please check the required fields and consent.");
     if (!(await allowed(kind)))

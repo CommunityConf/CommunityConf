@@ -1,0 +1,321 @@
+.bar {
+  gap: clamp(10px, 1.2vw, 22px);
+}
+.bar nav {
+  gap: clamp(14px, 1.45vw, 26px);
+}
+.bar .speakNav {
+  font-weight: 700;
+  color: var(--accent);
+}
+.bar .mobileRegister {
+  display: none;
+}
+.bar > .accessTrigger {
+  margin-right: -8px;
+}
+.bar > .accessTrigger:hover,
+.bar > button:hover {
+  color: var(--accent);
+}
+.bar > button {
+  min-width: 32px;
+  min-height: 42px;
+}
+.accessPanel {
+  padding: 0;
+  width: min(400px, 93vw);
+  max-height: 90dvh;
+  border: 2px solid;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 6px var(--ink);
+  overscroll-behavior: contain;
+  white-space: normal;
+}
+.accessPanel::backdrop {
+  background: #0b102080;
+}
+body:has(.accessPanel[open]) {
+  overflow: hidden;
+}
+.accessBody {
+  padding: clamp(17px, 4vw, 28px);
+}
+.accessHead,
+.pref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.accessHead h2 {
+  font-size: 1.875rem;
+  margin: 0;
+}
+.accessPanel button {
+  min-height: 42px;
+  min-width: 42px;
+}
+.translateBox {
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 14px;
+  background: #e6deff;
+  color: #101221;
+}
+.translateBox label {
+  font-weight: 700;
+  margin: 0;
+}
+.translateBox select {
+  background: white;
+  color: #101221;
+  margin: 10px 0 14px;
+  padding: 10px;
+}
+.translateBox a {
+  color: inherit;
+  font-weight: 650;
+}
+.translateBox p {
+  color: inherit;
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+}
+.pref {
+  margin: 0;
+  min-height: 51px;
+  cursor: pointer;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.pref input[type="checkbox"] {
+  appearance: none;
+  cursor: pointer;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 3px;
+  flex: none;
+  background: var(--paper);
+}
+.pref input:before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.pref input:checked {
+  background: var(--ink);
+}
+.pref input:checked:before {
+  background: var(--paper);
+  transform: translateX(18px);
+}
+.resetPrefs {
+  margin-top: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.cc-large body,
+.cc-large
+  :is(main, footer, dialog)
+  :is(
+    p,
+    li,
+    label,
+    button,
+    select,
+    input,
+    textarea,
+    a,
+    summary,
+    small,
+    .slotTime,
+    .designation,
+    .pref
+  ) {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cc-large .btn {
+  height: auto;
+  padding-block: 10px;
+}
+.cc-large .facts,
+.cc-large .bar nav {
+  font-size: 1.125rem;
+}
+.cc-large .facts {
+  flex-wrap: wrap;
+}
+.cc-large .tools a {
+  padding: 0;
+}
+.cc-contrast,
+.cc-contrast[data-theme="dark"] {
+  --ink: #000;
+  --text: #000;
+  --paper: #fff;
+  --line: #000;
+  --accent: #391599;
+  color-scheme: light;
+}
+.cc-contrast[data-theme="dark"] {
+  --ink: #fff;
+  --text: #fff;
+  --paper: #000;
+  --line: #fff;
+  --accent: #dccbff;
+  color-scheme: dark;
+}
+.cc-contrast :is(footer, .night) {
+  background: #000;
+  --text: white;
+  color: white;
+}
+.cc-contrast :is(.btn, .person, button, select, input, textarea) {
+  border-width: 2px;
+}
+.cc-contrast .slot,
+.cc-contrast .pref {
+  border-bottom-color: currentColor;
+}
+.cc-links a,
+.cc-links .person div span {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.cc-still *,
+.cc-still *::before,
+.cc-still *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.cc-still .planet,
+.cc-still .person:hover,
+.cc-still .btn:hover {
+  transform: none;
+}
+.cc-spacing :is(main, footer, dialog) :is(p, li, label, .slotTime, dd) {
+  line-height: 1.85;
+  letter-spacing: 0.055em;
+  word-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1051px) and (max-width: 1280px) {
+  .bar {
+    width: 96%;
+    gap: 9px;
+  }
+  .bar nav {
+    gap: 11px;
+    font-size: 14px;
+  }
+  .bar .brand {
+    font-size: 21px;
+  }
+  .bar .ink {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 1050px) {
+  .bar nav.visible {
+    gap: 22px;
+  }
+  .bar nav .mobileRegister {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .bar {
+    gap: 4px;
+  }
+  .bar > .accessTrigger {
+    margin-right: 0;
+  }
+  .bar > button {
+    min-width: 32px;
+  }
+  .bar .ink {
+    padding: 0 10px;
+  }
+  .hero .badge {
+    letter-spacing: 0.04em;
+    font-size: 10px;
+  }
+  .cc-large .bar .badge,
+  .cc-large .hero .badge {
+    width: fit-content;
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+  .cc-large .slot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .cc-large .slot h4 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 359px) {
+  .bar .ink {
+    display: none;
+  }
+  .bar {
+    gap: 9px;
+  }
+}
+@media (max-width: 330px) {
+  .bar {
+    gap: 2px;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1420px) {
+  .cc-large .bar nav {
+    font-size: 15px;
+  }
+}
+@media (forced-colors: active) {
+  .pref input[type="checkbox"] {
+    appearance: auto;
+  }
+  .pref input:before {
+    display: none;
+  }
+}
+
+.hero .badge {
+  max-width: 100%;
+  width: fit-content;
+}
+@media (max-width: 360px) {
+  .hero .badge {
+    gap: 6px;
+    padding-inline: 9px;
+    letter-spacing: 0;
+  }
+}
+@media (min-width: 360px) and (max-width: 420px) {
+  .bar .ink {
+    display: flex;
+  }
+  .freeLabel {
+    display: none;
+  }
+  .bar {
+    gap: 3px;
+  }
+}

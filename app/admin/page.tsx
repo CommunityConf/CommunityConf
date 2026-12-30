@@ -50,7 +50,7 @@ async function settings(f: FormData) {
   ))
     redirect("/admin?error=dates");
   await sql.begin(async (tx) => {
-    await tx`update conf.editions set starts=${start},ends=${end},opens=${from},closes=${to},review_start=${times[4]},review_end=${times[5]},lineup=${times[6]},platform=${platform},registration=${f.has("registration")},partnerships=${f.has("partnerships")} where year=${year}`;
+    await tx`update conf.editions set starts=${start},ends=${end},opens=${from},closes=${to},review_start=${times[4]},review_end=${times[5]},lineup=${times[6]},platform=${platform},partnerships=${f.has("partnerships")} where year=${year}`;
     await tx`insert into conf.audit(actor,action,target) values(${process.env.ADMIN_EMAIL!},'Updated settings',${String(year)})`;
   });
   redirect("/admin?saved=1");
@@ -129,12 +129,18 @@ export default async function Admin({
             Event platform
             <input name="platform" defaultValue={e.platform} />
           </label>
-          {["registration", "partnerships"].map((k) => (
-            <label key={k}>
-              <input type="checkbox" name={k} defaultChecked={e[k]} />
-              Enable {k}
-            </label>
-          ))}
+          <p>
+            New attendee registrations are managed on CMX. Registration counts
+            here cover only earlier local records.
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              name="partnerships"
+              defaultChecked={e.partnerships}
+            />
+            Enable partnerships
+          </label>
           <button className="btn">Save settings</button>
         </form>
       </details>

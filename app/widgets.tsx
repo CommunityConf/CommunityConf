@@ -1,4 +1,6 @@
 "use client";
+import { registration } from "../lib/registration";
+import AccessibilityMenu from "./AccessibilityMenu";
 import { useState, useEffect } from "react";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 export function Nav() {
@@ -7,10 +9,14 @@ export function Nav() {
   function change(value: boolean) {
     theme(value);
     document.documentElement.dataset.theme = value ? "dark" : "light";
-    localStorage.setItem("dark", String(value));
+    try {
+      localStorage.setItem("dark", String(value));
+    } catch {}
   }
   useEffect(() => {
-    change(localStorage.getItem("dark") === "true");
+    try {
+      change(localStorage.getItem("dark") === "true");
+    } catch {}
   }, []);
   return (
     <header>
@@ -25,12 +31,22 @@ export function Nav() {
               {x}
             </a>
           ))}
+          <a className="speakNav" href="/cfp">
+            Apply to Speak
+          </a>
+          <a className="mobileRegister" href={registration}>
+            Register for Free ↗
+          </a>
         </nav>
+        <AccessibilityMenu onOpen={() => toggle(false)} />
         <button aria-label="Toggle theme" onClick={() => change(!dark)}>
           {dark ? <Sun /> : <Moon />}
         </button>
-        <a href="/register" className="btn ink">
-          Register for Free <ArrowUpRight />
+        <a href={registration} className="btn ink">
+          <span>
+            Register<span className="freeLabel"> for Free</span>
+          </span>{" "}
+          <ArrowUpRight />
         </a>
         <button
           className="menu"

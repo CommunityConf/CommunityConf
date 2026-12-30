@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./style.css";
 import "./program.css";
+import "./accessibility.css";
 import { Nav } from "./widgets";
 export const metadata = {
   metadataBase: new URL(siteUrl),

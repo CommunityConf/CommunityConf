@@ -16,14 +16,14 @@ Run `npm run build` and `npm start` for production-mode checks. With a fresh dem
 2. Import the repository into Vercel with its Next.js defaults and Node 24. Set the variables in .env.example separately for preview and production. Use a PostgreSQL URL with a trusted TLS chain. SITE_URL must be the public HTTPS origin without trailing slash. Never enable LOCAL_DEMO in hosted environments. Self-hosted deployments must replace incoming X-Real-IP with the actual trusted client address at the proxy. Vercel uses its forwarded IP header. Keep HTTPS and same-origin server actions enabled.
 3. Invite one organizer by setting ADMIN_EMAIL and a high-entropy ADMIN_KEY. Generate ADMIN_KEY and SESSION_SECRET independently using `openssl rand -hex 32` twice. Share only the access key through a password manager. There is no public admin signup. Sessions use signed HTTP-only cookies and expire in four hours. Rotate both secrets and redeploy to revoke access. Move to individual accounts with MFA before expanding the review team.
 4. Optional transactional mail requires RESEND_API_KEY and MAIL_FROM with a verified sending domain. Configure SPF and DKIM, test delivery to a controlled inbox and check the provider dashboard for bounces. Provider acceptance does not establish delivery. The admin record retains mail status. There is no background retry.
-5. Review event settings in /admin. Dates and times use Asia/Kolkata. The proposed CFP closes at midnight at the start of January 16. Registration and partnership intake can be switched off separately. The platform field records the internal choice only. Check the homepage, calendar, mobile navigation, three forms and unauthorized photo access against an isolated preview before promoting production.
+5. Review event settings in /admin. Dates and times use Asia/Kolkata. The proposed CFP closes at midnight at the start of January 16. Manage attendee registration on CMX and partnership intake in the local dashboard. The platform field records the internal choice only. Check the homepage, calendar, mobile navigation, three forms and unauthorized photo access against an isolated preview before promoting production.
 6. Have the organizer approve the privacy, terms and conduct drafts, retention period and incident response process. Monitor Contact submissions. For withdrawal or deletion verify the requester independently at the registered address, locate all related entries, then delete each using the reference confirmation. Reconcile any mailing lists and backups. For partial withdrawal, remove the old record and offer re-registration with updated choices.
 
 ## Delivery checklist
 
 - [x] Launch homepage, themed navigation, responsive globe, countdown and calendar
 - [x] Conference, FAQ, community overview, agenda notice, speaker call and policy pages
-- [x] Four-step registration, individual opt-ins, case-insensitive duplicate prevention, CFP and partner intake
+- [x] CMX registration links, legacy registration redirect, CFP and partner intake
 - [x] Private photo processing, reference numbers, optional confirmations and admin review
 - [x] Search, pagination, status changes, audit trail, deletion, event settings and intake controls
 - [x] Contact and newsletter intake, canonical metadata, event schema, sitemap, robots and sharing image
@@ -63,3 +63,9 @@ DATABASE_URL='' RESEND_API_KEY='' MAIL_FROM='' npm start -- -p 3600
 DATABASE_URL='' RESEND_API_KEY=local-test-only MAIL_FROM=sender@example.test node --import ./tests/mock-resend.mjs node_modules/next/dist/bin/next start -p 3601
 node tests/sponsors.mjs
 ```
+
+## Registration and accessibility
+
+The CMX Mohali event URL in lib/registration.ts powers attendee links and the /register redirect. New registrations are handled by CMX and do not sync to the local dashboard. Before the proposal deadline, /cfp offers a prefilled email when the database form is unavailable.
+
+The accessibility dialog stores display preferences locally. Translation opens Google Translate with the public page path, excluding search parameters and fragments. It is disabled on administrative routes. Run `node tests/accessibility.mjs http://localhost:3000` to check navigation, the registration redirect, keyboard dismissal and preferences.
